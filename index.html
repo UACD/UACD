@@ -100,12 +100,96 @@
         Uncertainty-Aware Consistency Distillation for Few-Step Video Generation
     </h1>
 
+    <p class="author">
+        <span class="author"><a target="_blank"
+                href="https://scholar.google.com/citations?hl=zh-CN&user=te8LVDIAAAAJ">Lingyu
+                Liu</a>&nbsp;<sup>1</sup></span>
+        <span class="author"><a target="_blank"
+                href="https://scholar.google.com/citations?user=lDChiR4AAAAJ&hl=zh-CN">Yaxiong
+                Wang</a>&nbsp;<sup>2</sup></span>
+        <span class="author"><a target="_blank"
+                href="https://scholar.google.com/citations?user=OinO73IAAAAJ&hl=zh-CN">Li
+                Zhu</a>&nbsp;<sup>1</sup></span>
+        <span class="author"><a target="_blank"
+                href="https://scholar.google.com/citations?user=XT17oUEAAAAJ&hl=zh-CN">Zhedong
+                Zheng</a>&nbsp;<sup>3</sup></span>
+    </p>
+
+    <table border="0" align="center" class="affiliations">
+        <tbody align="center">
+            <tr>
+                <td style="text-align: center; width: 20%; font-size: 13pt;"><sup>1</sup>Xi'an Jiaotong University</td>
+                <td style="text-align: center; width: 20%; font-size: 13pt;"><sup>2</sup>Hefei University of Technology
+                </td>
+                <td style="text-align: center; width: 20%; font-size: 13pt;"><sup>3</sup>University of Macau</td>
+            </tr>
+        </tbody>
+    </table>
+
+
+    <p style="text-align: center; margin: 10px 10px; font-size: 18px; color: #333;">
+        🎉 <strong>Accepted to ICLR 2027</strong>
+    </p>
+
+
+    <p style="text-align: center; margin-bottom: 20px;" class="serif">
+        <a href="https://arxiv.org/abs/2609.39132" target="_blank"
+            style="font-weight: bold;">[Paper]</a>&nbsp;&nbsp;&nbsp;&nbsp;
+        <a href="." target="_blank" style="font-weight: bold;">[Github(Coming)]</a>&nbsp;&nbsp;&nbsp;&nbsp;
+    </p>
+
+
+    <img src="./img/teaser.jpg" style="display: block; max-width: 100%; height: auto; margin: 0 auto;" loading="lazy">
+
+    <div class="text-block" style=" width: 100%;">
+        Uncertainty-aware supervision according to local consistency instability. (a) In low-variation regions,
+        the direct prediction stays close to the consensus target formed by the two independently constructed
+        teacher-guided paths, producing a small student–consensus discrepancy and thus low uncertainty U (dark
+        heatmap). (b) In high-variation regions, where the content changes rapidly over time (e.g., moving
+        foliage shadows or flowing water), the student's direct prediction tends to deviate more from the consensus
+        target, resulting in higher uncertainty U (bright heatmap). (c) Video-level risk-coverage analysis
+        showing that uncertainty-guided filtering consistently reduces LPIPS (lower is better) as high-uncertainty
+        videos are removed, while random discarding has little effect.
+    </div>
+    <br>
+    <h2 style="text-align: center;margin-top: 0px; margin-bottom: -20px;">Abstract</h2>
+    <div class="text-block"
+        style="font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.45; color: #222;">
+        We study few-step video generation, i.e., distilling a multi-step video generator, which typically requires tens
+        of sampling steps, incurring substantial latency and compute, into a few-step student. Consistency distillation
+        is a common recipe, in which a multi-step teacher provides the consistency targets for a few-step student.
+        However, the consistency constraint exhibits varying degrees of local instability across spatiotemporal regions,
+        particularly in regions with substantial temporal variation, e.g., moving foliage shadows or flowing water.
+        We observe that local consistency instability is associated with temporal variation in video content. Motivated
+        by this observation, we propose Uncertainty-Aware Consistency Distillation (UACD), which reweights
+        consistency supervision at each spatiotemporal region using a parameter-free measure of local consistency
+        instability. Specifically, we construct two independently perturbed teacher-guided consistency paths, whose
+        student endpoint predictions provide a consensus target; the discrepancy between the student's direct prediction
+        and this target serves as an uncertainty proxy. We then adaptively downweight the consistency penalty in regions
+        with higher uncertainty through an exponential weight, thereby avoiding overly restrictive consistency
+        constraints. To preserve perceptual quality under aggressive step reduction, we integrate feature-space
+        adversarial training with semantic alignment. With parameter-efficient LoRA adaptation of the 50-step Wan model,
+        our method achieves state-of-the-art 4-step generation on VBench 2.0 (0.556 mean score) and is preferred over
+        competing methods in a user study.
+    </div>
+
+    <h2 style="margin-top: 50px; margin-bottom: 0px;">🎬 Methodology</h2>
+    <img src="./img/f1.jpg" style="display: block; max-width: 100%; height: auto; margin: 0 auto;" loading="lazy">
+    <div class="text-block" style=" width: 100%;">
+        Overview of Uncertainty-Aware Consistency Distillation. Two independently perturbed paths are each advanced by
+        one Euler step using the frozen teacher, producing two teacher-guided intermediate states. The student then
+        predicts the endpoint from each intermediate state, and their average forms a
+        detached consensus consistency target. One of the two perturbed states is randomly selected for the
+        direct student prediction input, and its discrepancy with the consensus target defines the normalized
+        local uncertainty map, which reweights the consistency distillation loss to attenuate supervision at
+        regions with higher uncertainty. A feature-space discriminator provides adversarial and feature-matching
+        objectives, together with a semantic alignment loss.
+    </div>
+
     <p class="tip" style="font-size: 1em; color: #666; margin-top: 18px; margin-bottom: -24px; text-align: center;">
         💡 <strong>Tip:</strong> Video demos may take 1–2 minutes to load. Thank you for your
         patience.
     </p>
-
-
     <h2 style="margin-top: 50px; margin-bottom: 0px;">🎬 Videos in Main Paper</h2>
     <h3 style="margin-top: 0px; margin-bottom: 0px;">Figure 3 Qualitative Comparisons with competitive methods.</h3>
 
@@ -215,7 +299,7 @@
         </video>
     </div>
 
-    
+
 
     <div style="text-align: center; margin-top: 10px;">
         <p
@@ -228,9 +312,9 @@
         </video>
     </div>
 
-    
 
-    
+
+
 
     <div style="text-align: center; margin-top: 10px;">
         <p
@@ -243,7 +327,7 @@
         </video>
     </div>
 
-    
+
 
     <div style="text-align: center; margin-top: 10px;">
         <p
